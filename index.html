@@ -287,6 +287,159 @@
       to { transform: translateX(6%) rotate(3deg); }
     }
 
+    .hero {
+      min-height: min(58rem, max(44rem, 92svh));
+      padding-bottom: 8rem;
+      background: radial-gradient(ellipse at 68% 79%, #c8734c, transparent 37%),
+                  radial-gradient(ellipse at 36% 54%, #213d51, transparent 63%),
+                  linear-gradient(#060b18 8%, #101a31 53%, #49404e 78%, #152b39);
+    }
+
+    .hero-copy {
+      width: min(100%, 56rem);
+      padding: 1.5rem .25rem;
+    }
+
+    .hero h1 {
+      max-width: 11ch;
+      color: #ffdfa2;
+      font-size: clamp(2.85rem, 9.5vw, 8rem);
+      letter-spacing: -.055em;
+      text-wrap: initial;
+      text-shadow: 0 .11em .2em #070e19, 0 0 .75em #150e3e;
+    }
+
+    .hero-credit {
+      margin: 1.15rem auto 0;
+      color: #f7e9d8;
+      font: 600 clamp(.925rem, 2.5vw, 1.15rem)/1.5 system-ui, sans-serif;
+      text-shadow: 0 2px 6px #050910;
+    }
+
+    .moon {
+      top: 17%;
+      right: 9%;
+      border: 1px solid #fff1bd80;
+      background: radial-gradient(circle at 23% 65%, #9a714c40 3%, transparent 20%),
+                  radial-gradient(circle at 55% 35%, #b0865945 7%, transparent 21%),
+                  radial-gradient(circle at 36% 29%, #fff8df, #eac280 73%, #b98c65);
+      box-shadow: 0 0 2rem #f3c88148, 0 0 9rem #ffce7870;
+    }
+
+    .horizon {
+      position: absolute;
+      inset: auto 0 0;
+      z-index: -1;
+      height: 12rem;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .cliff {
+      position: absolute;
+      inset: auto auto 0 0;
+      width: min(46vw, 29rem);
+      height: 6rem;
+      background: #080f1c;
+      clip-path: polygon(0 11%, 16% 26%, 35% 22%, 50% 43%, 67% 49%, 73% 61%, 89% 78%, 100% 100%, 0 100%);
+    }
+
+    .lighthouse {
+      position: absolute;
+      bottom: 4.65rem;
+      left: min(13vw, 8rem);
+      width: .85rem;
+      height: 4.3rem;
+      background: linear-gradient(#080f1c 8%, #ffe6a3 8% 18%, #080f1c 18%);
+      clip-path: polygon(50% 0, 94% 8%, 79% 20%, 100% 100%, 0 100%, 21% 20%, 6% 8%);
+    }
+
+    .beam {
+      position: absolute;
+      bottom: 8.15rem;
+      left: calc(min(13vw, 8rem) + .42rem);
+      width: min(52vw, 33rem);
+      height: 2rem;
+      transform-origin: left center;
+      background: linear-gradient(90deg, #ffe2a37d, transparent);
+      clip-path: polygon(0 47%, 100% 0, 100% 100%, 0 53%);
+      animation: sweep 9s ease-in-out infinite alternate;
+    }
+
+    .mist {
+      position: absolute;
+      inset: auto -12% 1.4rem;
+      z-index: -1;
+      height: 4rem;
+      background: radial-gradient(ellipse at 25% 60%, #91b1c351, transparent 40%),
+                  radial-gradient(ellipse at 72% 45%, #eac7a86b, transparent 48%);
+      filter: blur(10px);
+      animation: drift 15s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes sweep {
+      from { transform: rotate(-10deg) scaleX(.55); opacity: .35; }
+      to { transform: rotate(4deg) scaleX(1); opacity: .9; }
+    }
+
+    .token-discovery {
+      margin: 0 auto 1.35rem;
+    }
+
+    .token-discovery summary {
+      width: fit-content;
+      margin: 0 auto;
+      color: #fff0d6;
+      cursor: pointer;
+      list-style: none;
+      font: 600 .9375rem/1.5 system-ui, sans-serif;
+      text-underline-offset: .25em;
+    }
+
+    .token-discovery summary::-webkit-details-marker { display: none; }
+    .token-discovery summary:hover { text-decoration: underline; }
+    .token-discovery summary:focus-visible { outline: 2px solid var(--teal); outline-offset: .4rem; border-radius: .25rem; }
+
+    .token-discovery .coin {
+      width: clamp(5rem, 12vw, 7rem);
+      margin-bottom: .65rem;
+      outline: 1px solid #ffd88c;
+      outline-offset: 3px;
+      background: repeating-conic-gradient(from 6deg, #e3aa54 0 12deg, #f8cb79 12deg 24deg) border-box;
+      box-shadow: inset 0 0 0 .3rem #e3ad60, inset 0 0 0 .45rem #704212, 0 0 3.5rem #fac56766;
+    }
+
+    .token-discovery[open] .coin {
+      animation: none;
+      background: #ffe2a0;
+    }
+
+    .token-result {
+      width: fit-content;
+      max-width: 100%;
+      margin: .85rem auto 0;
+      padding: .5rem .9rem;
+      border: 1px solid #e8be70;
+      border-radius: .35rem;
+      background: #111820;
+      color: #ffdfa2;
+      font: 600 .95rem/1.5 system-ui, sans-serif;
+    }
+
+    main { padding-top: 2rem; }
+
+    .story-title { font-size: clamp(1.7rem, 4vw, 2.65rem); line-height: 1.1; }
+
+    .story-title::after {
+      display: block;
+      width: 3.5rem;
+      height: 2px;
+      margin-top: 1.2rem;
+      background: var(--gold);
+      content: "";
+    }
+
     @media (prefers-reduced-motion: no-preference) {
       html { scroll-behavior: smooth; }
     }
@@ -304,10 +457,20 @@
     <div class="ship" aria-hidden="true"></div>
     <div class="swell" aria-hidden="true"></div>
     <div class="swell" aria-hidden="true"></div>
+    <div class="horizon" aria-hidden="true">
+      <div class="beam"></div>
+      <div class="cliff"></div>
+      <div class="lighthouse"></div>
+    </div>
+    <div class="mist" aria-hidden="true"></div>
     <button class="story-link motion-toggle" type="button" aria-pressed="false" hidden>Animaties pauzeren</button>
-    <div>
-      <div class="coin" aria-hidden="true">✦</div>
+    <div class="hero-copy">
+      <details class="token-discovery">
+        <summary><span class="coin" aria-hidden="true">✦</span>Bekijk de munt</summary>
+        <div class="token-result">Gevonden door Victiordiabito voor Sem, Aaron en Leeron.</div>
+      </details>
       <h1>De Fortnite Pirate Token</h1>
+      <div class="hero-credit">Het verhaal van Victiordiabito, verteld door Sem</div>
       <nav class="hero-actions" aria-label="Op deze pagina">
         <a class="story-link primary" href="#verhaal">Lees het verhaal</a>
         <a class="story-link" href="#bedankjes">Naar de bedankjes</a>
