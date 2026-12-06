@@ -444,6 +444,71 @@
       background: #060f19;
     }
 
+    .video-frame {
+      padding: clamp(.4rem, 2vw, 1rem);
+      border: 1px solid #678c98;
+      border-radius: .9rem;
+      background: radial-gradient(ellipse at top, #2c515d, #070f17 75%);
+    }
+
+    .video-caption {
+      margin: .85rem 0 0;
+      color: #b6d2d7;
+      font: 500 .9rem/1.5 system-ui, sans-serif;
+    }
+
+    .video-caption a { color: var(--teal); text-underline-offset: .2em; }
+
+    .dedications {
+      margin-top: clamp(2.5rem, 8vw, 4.5rem);
+      scroll-margin-top: 1.5rem;
+    }
+
+    .dedications > h2 {
+      margin: 0 0 1rem;
+      color: var(--gold);
+      font-size: clamp(1.9rem, 5vw, 3rem);
+    }
+
+    .dedication-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .dedication-nav a {
+      margin: 0;
+      min-width: 5.25rem;
+      padding: .55rem 1rem;
+      text-align: center;
+    }
+
+    .dedications .thanks {
+      margin-top: 1rem;
+      border-left-color: var(--accent);
+      background: radial-gradient(ellipse at top right, var(--wash), transparent 68%), #101e2b;
+      scroll-margin-top: 1.5rem;
+    }
+
+    .thanks-sem { --accent: #ffda8f; --wash: #78522e40; }
+    .thanks-aaron { --accent: #93e8d6; --wash: #265c584f; }
+    .thanks-leeron { --accent: #d3b9ff; --wash: #4a3c6b5c; }
+
+    .dedications .thanks:target {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .dedications .thanks h3 {
+      margin: 0 0 .85rem;
+      color: var(--accent);
+      font-size: clamp(1.35rem, 4vw, 1.85rem);
+    }
+
+    .dedications .thanks dt { color: #f0dfc7; }
+    .dedications .thanks dd { line-height: 1.75; }
+
     .story-title::after {
       display: block;
       width: 3.5rem;
@@ -498,27 +563,44 @@
     </article>
     <article class="token-video" id="video" aria-labelledby="videotitel">
       <h2 id="videotitel">Victor vindt de token</h2>
-      <video controls playsinline preload="metadata" aria-labelledby="videotitel">
-        <source src="victor-vindt-de-token.mp4" type="video/mp4">
-        Je kunt het filmpje <a href="victor-vindt-de-token.mp4">hier openen</a>.
-      </video>
+      <div class="video-frame">
+        <video controls playsinline preload="metadata" aria-labelledby="videotitel">
+          <source src="victor-vindt-de-token.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="video-caption"><a href="victor-vindt-de-token.mp4">Open de video apart</a></div>
     </article>
-    <article class="thanks" aria-labelledby="bedankjes">
-      <h2 id="bedankjes">Persoonlijke bedankjes van Sem</h2>
-      <dl>
-        <dt>Aan Victors familie</dt>
-        <dd>Bedankt aan de familie van Victor om hem op de wereld te zetten. Zonder jullie hadden wij geen Victiordiabito om de Fortnite Pirate Token voor ons te vinden.</dd>
-        <dt>Aan Aaron</dt>
-        <dd>Aaron, bedankt dat je Victor hebt ontmoet. Anders hadden we Victiordiabito misschien nooit leren kennen.</dd>
-      </dl>
-    </article>
-    <article class="thanks" aria-labelledby="bedankje-leeron">
-      <h2 id="bedankje-leeron">Bedankje van Leeron</h2>
-      <dl>
-        <dt>Aan Victor, zijn familie en de curry gang</dt>
-        <dd>Grote dank aan DE BIG VICTOR LAMBRECHT. DE GOAT(ik ga hem muilen als ik hem zie). Hij heeft mijn leven gered met deze token. Ik wil ook zijn famillie bedanken, om hem dit mooi leven te geven. ook bedank ik de curry gang. Aaron en Sem ook. Om deze belevenis van de pirate token zeer aangenaam te maken.</dd>
-      </dl>
-    </article>
+    <section class="dedications" id="bedankjes" aria-labelledby="bedankjes-titel">
+      <h2 id="bedankjes-titel">Persoonlijke bedankjes</h2>
+      <nav class="dedication-nav" aria-label="Kies een bedankje">
+        <a class="story-link" href="#bedankje-sem">Sem</a>
+        <a class="story-link" href="#bedankje-aaron">Aaron</a>
+        <a class="story-link" href="#bedankje-leeron">Leeron</a>
+      </nav>
+      <article class="thanks thanks-sem" id="bedankje-sem" aria-labelledby="titel-sem">
+        <h3 id="titel-sem">Persoonlijke bedankjes van Sem</h3>
+        <dl>
+          <dt>Aan Victors familie</dt>
+          <dd>Bedankt aan de familie van Victor om hem op de wereld te zetten. Zonder jullie hadden wij geen Victiordiabito om de Fortnite Pirate Token voor ons te vinden.</dd>
+          <dt>Aan Aaron</dt>
+          <dd>Aaron, bedankt dat je Victor hebt ontmoet. Anders hadden we Victiordiabito misschien nooit leren kennen.</dd>
+        </dl>
+      </article>
+      <article class="thanks thanks-aaron" id="bedankje-aaron" aria-labelledby="titel-aaron">
+        <h3 id="titel-aaron">Bedankje van Aaron</h3>
+        <dl>
+          <dt>Aan victior en zijn ouders</dt>
+          <dd>bedankt aan Victor zijn ouders om hem op deze wereld te zetten. Zonder dit iconisch moment zouden wij nu niet de wonderbaarlijke piraten token hebben. Ook bedankt aan de goddelijke tussenkomst die voor het ontmoeten van mij en Victor heeft gezorgd. Dit moment zal onthouden worden en is het begin van een nieuw begin. Mercikes.</dd>
+        </dl>
+      </article>
+      <article class="thanks thanks-leeron" id="bedankje-leeron" aria-labelledby="titel-leeron">
+        <h3 id="titel-leeron">Bedankje van Leeron</h3>
+        <dl>
+          <dt>Aan Victor, zijn familie en de curry gang</dt>
+          <dd>Grote dank aan DE BIG VICTOR LAMBRECHT. DE GOAT(ik ga hem muilen als ik hem zie). Hij heeft mijn leven gered met deze token. Ik wil ook zijn famillie bedanken, om hem dit mooi leven te geven. ook bedank ik de curry gang. Aaron en Sem ook. Om deze belevenis van de pirate token zeer aangenaam te maken.</dd>
+        </dl>
+      </article>
+    </section>
     <a class="back-link" href="#boven">Terug naar boven</a>
   </main>
   <script>
