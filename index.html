@@ -8,105 +8,188 @@
   <style>
     :root {
       color-scheme: dark;
-      background: #0b181e;
-      color: #eee5d3;
+      background: #060f19;
+      color: #e7eaf0;
       font: 100% Georgia, serif;
+      --gold: #ffd98c;
+      --teal: #80dddd;
     }
 
     * { box-sizing: border-box; }
+    body { margin: 0; }
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: radial-gradient(ellipse at 50% 0%, #294842, transparent 36rem);
-    }
-
-    main {
-      width: min(100% - 2rem, 55rem);
-      margin: 0 auto;
-      padding: clamp(2.5rem, 8vw, 6rem) 0;
-    }
-
-    header {
-      margin-bottom: 2rem;
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      place-items: center;
+      min-height: 65svh;
+      overflow: hidden;
+      padding: 4rem 1rem 8rem;
       text-align: center;
+      background: radial-gradient(ellipse at 50% 54%, #245368, transparent 62%),
+                  linear-gradient(#060e1e, #112b44 75%, #153e50);
+    }
+
+    .stars, .stars::before {
+      position: absolute;
+      inset: -10%;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .stars {
+      background-image: radial-gradient(1px 1px at 16% 28%, #e8f8ff 90%, transparent),
+                        radial-gradient(1px 1px at 57% 63%, #e8f8ff 90%, transparent),
+                        radial-gradient(2px 2px at 83% 18%, #d2e7fb 75%, transparent);
+      background-size: 15rem 11rem;
+      animation: drift 28s ease-in-out infinite alternate;
+    }
+
+    .stars::before {
+      content: "";
+      background: radial-gradient(2px 2px at 30% 70%, #f8dca0 70%, transparent);
+      background-size: 19rem 13rem;
+      animation: twinkle 4s ease-in-out infinite alternate;
     }
 
     .coin {
       display: grid;
       place-items: center;
-      width: 4.5rem;
+      width: 5.5rem;
       aspect-ratio: 1;
       margin: 0 auto 1.5rem;
-      border: 0.35rem double #774318;
+      border: 0.4rem double #744516;
       border-radius: 50%;
-      background: linear-gradient(145deg, #ffe2a0, #c8883c);
-      color: #44260e;
-      font-size: 2.25rem;
-      box-shadow: 0 0 2.5rem #e3a85938;
+      background: linear-gradient(135deg, #fff2bd, #f8c56d 57%, #bc7633);
+      box-shadow: 0 0 3rem #fac56766;
+      color: #4a2d15;
+      font-size: 2.8rem;
+      animation: coin-turn 5s ease-in-out infinite;
     }
 
     h1 {
-      margin: 0;
-      color: #ffdb91;
-      font-size: clamp(2.25rem, 7vw, 4.8rem);
-      line-height: 1.04;
+      max-width: 13ch;
+      margin: 0 auto;
+      color: var(--gold);
+      font-size: clamp(2.75rem, 9vw, 7rem);
+      line-height: 0.98;
+      text-shadow: 0 0.15em 0.35em #101c29;
       text-wrap: balance;
     }
 
+    .story-link {
+      display: inline-block;
+      margin-top: 1.6rem;
+      padding: 0.75rem 1.2rem;
+      border: 1px solid #80dddd99;
+      border-radius: 2rem;
+      background: #071c2a;
+      color: #c3f6f6;
+      font: 600 1rem system-ui, sans-serif;
+      text-decoration: none;
+      transition: background-color 200ms, color 200ms;
+    }
+
+    .story-link:hover, .story-link:focus-visible {
+      background: var(--teal);
+      color: #071c2a;
+    }
+
+    .swell {
+      position: absolute;
+      right: -15%;
+      bottom: -7rem;
+      left: -15%;
+      z-index: -1;
+      height: 12rem;
+      border-radius: 47% 54% 0 0;
+      background: #163c4e;
+      animation: tide 8s ease-in-out infinite alternate;
+    }
+
+    .swell + .swell {
+      bottom: -8rem;
+      background: #060f19;
+      animation-delay: -3s;
+      animation-direction: alternate-reverse;
+    }
+
+    main {
+      width: min(100% - 2rem, 53rem);
+      margin: 0 auto;
+      padding: 1rem 0 4rem;
+      scroll-margin-top: 1rem;
+    }
+
     article {
-      padding: clamp(1.25rem, 5vw, 3.5rem);
-      border: 1px solid #977b4c;
-      border-radius: 0.5rem;
-      background: #122229;
-      box-shadow: 0 1.25rem 3rem #0005;
+      padding: clamp(1.25rem, 5vw, 3.25rem);
+      border: 1px solid #547988;
+      border-radius: 1.15rem;
+      background: #101f2d;
     }
 
     p {
       margin: 0;
-      font-size: clamp(1.08rem, 2.5vw, 1.24rem);
-      line-height: 1.8;
+      font-size: clamp(1.08rem, 2.5vw, 1.23rem);
+      line-height: 1.85;
       overflow-wrap: break-word;
     }
 
     p::first-letter {
-      color: #ffdb91;
+      color: var(--gold);
       font-size: 1.65em;
       line-height: 0;
     }
 
-    strong { color: #ffdb91; }
-
-    .thanks {
-      margin-top: 2rem;
-    }
-
-    .thanks h2,
-    .thanks dt {
-      color: #ffdb91;
-    }
-
+    strong, .thanks h2 { color: var(--gold); }
+    .thanks { margin-top: 1.5rem; }
     .thanks h2 { margin: 0 0 1.25rem; }
-
     .thanks dl { margin: 0; }
+    .thanks dt { color: var(--teal); font-weight: bold; }
+    .thanks dd { margin: 0.35rem 0 0; font-size: 1.08rem; line-height: 1.6; }
+    .thanks dd + dt { margin-top: 1.25rem; }
 
-    .thanks dt { font-weight: bold; }
-
-    .thanks dd {
-      margin: 0.3rem 0 0;
-      font-size: 1.08rem;
-      line-height: 1.6;
+    @keyframes drift {
+      to { transform: translate(3rem, 1rem); }
     }
 
-    .thanks dd + dt { margin-top: 1.25rem; }
+    @keyframes twinkle {
+      from { opacity: 0.35; }
+      to { opacity: 1; }
+    }
+
+    @keyframes coin-turn {
+      0%, 100% { transform: perspective(350px) translateY(0) rotateY(-16deg); }
+      50% { transform: perspective(350px) translateY(-0.65rem) rotateY(165deg); }
+    }
+
+    @keyframes tide {
+      from { transform: translateX(-6%) rotate(-3deg); }
+      to { transform: translateX(6%) rotate(3deg); }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before { animation: none !important; transition: none !important; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <header>
+  <header class="hero">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="swell" aria-hidden="true"></div>
+    <div class="swell" aria-hidden="true"></div>
+    <div>
       <div class="coin" aria-hidden="true">✦</div>
       <h1>De Fortnite Pirate Token</h1>
-    </header>
+      <a class="story-link" href="#verhaal">Lees het verhaal</a>
+    </div>
+  </header>
+  <main id="verhaal" tabindex="-1">
     <article>
       <p>Als iemand mij later vraagt wie de Fortnite Pirate Token voor ons heeft gevonden, dan kan ik, Sem, het antwoord al geven voordat die persoon zijn vraag heeft afgemaakt. Het was <strong>Victor, ook bekend als Victiordiabito</strong>, die de token vond voor mij, Arron en Leeron. Je zou denken dat je zoiets gewoon in één berichtje in de groepschat kunt zeggen en daarna verder kunt gaan met je dag, maar daar vind ik dit verhaal veel te goed voor. Je hebt tenslotte maar één keer het moment waarop die ene token die wij wilden hebben ineens gevonden is, en als Victor daar een hele website voor krijgt, dan lijkt me dat eerlijk gezegd precies de juiste hoeveelheid overdreven. Stel je even voor dat wij met z'n vieren op een piratenschip zaten en dat er op tafel zo'n oude kaart lag die aan de randen al helemaal was opgekruld. Ik zou er waarschijnlijk met mijn vinger overheen gaan alsof ik wist welke kant we uit moesten, Arron zou willen weten waarom ik de kaart ondersteboven hield en Leeron zou ondertussen vragen of er ergens op dat schip ook gewoon een bordje hing met de weg naar de schat. En terwijl wij nog aan het overleggen waren over wie er eigenlijk kapitein mocht zijn, zou Victor binnenkomen met de token en vragen of dit soms was waar we naar op zoek waren. Dat is het beeld dat ik erbij heb, vooral omdat die ingebeelde versie van Victor waarschijnlijk nog minder woorden nodig zou hebben om te zeggen dat hij hem gevonden had dan ik nodig heb om aan deze zin te beginnen. En zeg nou zelf, <strong>Victiordiabito</strong> klinkt ook gewoon als de naam die je onder aan een oude schatkaart zou tegenkomen, ergens naast een pijl die naar een eiland wijst waar de rest van de bemanning nog nooit van gehoord heeft. Alleen zouden wij zo'n pijl inmiddels helemaal niet meer nodig hebben, want de vondst was al gedaan en de drie namen voor wie Victor op pad was geweest stonden vast. Sem, Arron en Leeron. Het leuke is dat de Fortnite Pirate Token van zichzelf al een naam heeft die om een veel te groot verhaal vraagt. Als het ding gewoon een muntje had geheten, had ik misschien drie zinnen geschreven. Maar zodra er ergens ‘Pirate Token’ staat, zie ik in gedachten meteen die glimmende munt die op tafel rolt, even op zijn rand blijft draaien en dan precies zo stilvalt dat iedereen in de kamer ernaar kijkt. In mijn versie van die scène zou de muziek natuurlijk net iets te hard aanzwellen en zouden Arron, Leeron en ik alle drie tegelijk willen vragen waar Victor hem gevonden had, waardoor geen van ons de vraag fatsoenlijk af zou krijgen. Victor zou rustig wachten tot we uitgepraat waren. Dat zou ook wel even kunnen duren, want volgens mij zouden we halverwege al begonnen zijn met bedenken wat er bovenaan de website moest staan. Eigenlijk hoefde daar maar één ding te staan, namelijk de naam van de schat. De naam van de vinder mocht van mij daarna in de tekst opduiken, zodat iedereen die hier terechtkomt meteen weet waarom deze pagina bestaat en wie we ervoor moeten bedanken. En als iemand zich afvraagt waarom deze paragraaf nog steeds doorgaat, ook al is sinds de eerste paar regels duidelijk wie wat heeft gevonden, dan is het antwoord dat ik wil dat Victor bij het naar beneden scrollen zelf op een gegeven moment denkt: hoeveel heeft Sem hier in hemelsnaam over geschreven? Genoeg om Arron en Leeron allebei te noemen, genoeg om van één vondst een heel piratenverhaal te maken en genoeg om dit nog eens terug te kunnen lezen als de groepschat allang weer ergens anders over gaat. Misschien zijn we over een tijdje vergeten wat we die dag allemaal nog meer aan het doen waren. Dat lijkt me alleen maar extra reden om juist dit ene ding op te schrijven zoals ik het wil onthouden. Er was een Fortnite Pirate Token, wij wilden die hebben en Victor heeft hem voor ons gevonden. Als er ooit een vervolg komt waarin wij met z'n vieren echt naar een schat moeten zoeken, laat ik de kaart met alle plezier aan hem over. Ik zal wel voor de website zorgen. Dus Victor, namens mij, Arron en Leeron, bedankt voor het vinden van de Fortnite Pirate Token. En als iemand later alleen je alias nog weet, is dat ook prima. Dan zeggen we gewoon dat Victiordiabito de schat heeft gevonden, en weet iedereen die deze pagina gelezen heeft precies over wie het gaat.</p>
     </article>
@@ -122,3 +205,4 @@
   </main>
 </body>
 </html>
+
