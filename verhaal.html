@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b181e">
-  <title>Victiordiabito en de Fortnite Pirate Token</title>
+  <title>Victiordiabito en de Fortnite Pirate Token · Curry SMP</title>
   <style>
     :root {
       color-scheme: dark;
@@ -525,6 +525,24 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before { animation: none !important; transition: none !important; }
     }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html:not([data-paused]) .hero-copy > * { animation: story-arrive .7s ease-out both; }
+      html:not([data-paused]) .hero-copy > :nth-child(2) { animation-delay: .14s; }
+      html:not([data-paused]) .hero-copy > :nth-child(3) { animation-delay: .24s; }
+      html:not([data-paused]) .hero-copy > :nth-child(4) { animation-delay: .34s; }
+      html:not([data-paused]) .token-discovery[open] .token-result { animation: story-arrive .42s ease-out both; }
+      html:not([data-paused]) .dedication-nav .story-link:hover { animation: link-lift .42s ease-out; }
+      @supports (animation-timeline: view()) {
+        html:not([data-paused]) :is(.token-video, .thanks) {
+          animation: story-arrive linear both;
+          animation-timeline: view();
+          animation-range: entry 0% entry 45%;
+        }
+      }
+    }
+    @keyframes story-arrive { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @keyframes link-lift { 45% { transform: translateY(-4px); } }
   </style>
 </head>
 <body>
@@ -550,7 +568,7 @@
       <h1>De Fortnite Pirate Token</h1>
       <div class="hero-credit">Het verhaal van Victiordiabito, verteld door Sem</div>
       <nav class="hero-actions" aria-label="Navigatie">
-        <a class="story-link" href="index.html">Terug naar Arena Ascension</a>
+        <a class="story-link" href="index.html">Terug naar Curry SMP</a>
         <a class="story-link primary" href="#verhaal">Lees het verhaal</a>
         <a class="story-link" href="#video">Bekijk de video</a>
         <a class="story-link" href="#bedankjes">Naar de bedankjes</a>
